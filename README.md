@@ -1,56 +1,90 @@
 # Bspterm
 
-远程连接管理器 - 基于 Zed 构建的 SSH/Telnet 会话管理工具。
+![screenshot](example/example1.png)
 
-## 功能特性
+GPU-accelerated terminal manager for SSH/Telnet sessions — fork of [Zed](https://github.com/zed-industries/zed).
 
-- SSH/Telnet 会话管理
-- 终端自动化规则引擎
-- Python 脚本自动化
-- 多会话标签页管理
-- 快速连接面板
+## Core Features
 
-## 安装
+### Session Management
 
-### 从 GitHub Release 下载
+| Feature | Description |
+|---------|-------------|
+| SSH / Telnet | Connect to remote hosts over SSH or raw Telnet |
+| Remote Explorer | Tree-based session browser with quick-add, group folders, and filter by name/tags/host/username |
+| Multi-connection | Send commands to multiple sessions simultaneously with per-terminal interval control |
+| Auto-reconnection | Preserves full scrollback on reconnect — no history lost |
+| Agent fallback | Auto-detect connection mode (ACP → Terminal fallback) for mixed environments |
 
-从 [Releases](https://github.com/tu10ng/wirsterm/releases) 下载最新版本：
+### Terminal Experience
 
-| 文件 | 说明 |
-|------|------|
-| `bspterm-linux-x86_64.tar.gz` | Linux 二进制文件 |
-| `bspterm-windows-x86_64.zip` | Windows 二进制文件 |
-| `bspterm-config.zip` | 默认配置文件和示例脚本 |
+| Feature | Description |
+|---------|-------------|
+| GPU rendering | Hardware-accelerated terminal via GPUI framework |
+| Gutter | Line numbers, timestamps, relative line numbers, logic line wrapping |
+| Fish-style autosuggestion | Ghost text completion from command history, accepts by word or full line |
+| Word highlight | VSCode-style: click/highlight a word to see all occurrences, persistent highlight with 8-color rotation |
+| Number/IPv4 hover | Hover numbers or IPs to see decimal/hex/binary/octal/IPv4 formats |
+| Bracketed paste | Auto-detects bracketed paste mode; falls back to line-by-line send for GDB/network CLI |
+| Vi mode | Full vim keybindings for terminal navigation and editing |
+| Multi-cursor | Multiple cursors in terminal output |
+| Scrollback | Unlimited scrollback with absolute line tracking |
+| Export | Export terminal content with optional timestamps |
 
-**bspterm-config.zip 包含：**
-- `settings/default_terminal_rules.json` - 终端自动化规则（自动登录等）
-- `settings/default_highlight_rules.json` - 语义高亮规则（错误/警告/IP/URL 等）
-- `scripts/bspterm.py` - Python 脚本客户端库
-- `scripts/API.md` - Python 脚本 API 文档
-- `scripts/device_online_notify.py` - 示例：设备上线通知脚本
-- `scripts/scan_mpu_ip.py` - 示例：NE5000E MPU 数据采集脚本
+### Automation
 
-配置文件放置位置：`~/.config/bspterm/`
+| Feature | Description |
+|---------|-------------|
+| Python scripting | JSON-RPC API over Unix socket — `terminal.send`, `terminal.read`, `terminal.wait_for`, `terminal.run` |
+| Automation rules | Trigger-based engine: send text/credentials/scripts on wakeup, connect, or pattern match |
+| Command panel | Per-terminal command persistence, cycle send, broadcast, Ctrl+F search, export to Python script |
+| Function bar | Custom buttons with parameter UI — string, number, boolean, choice, password types |
+| Abbreviations | Trigger word → expansion text (e.g. `g` → `git`), triggered by Space or Enter |
+| Button bar | Quick-access buttons with `@params` support |
+| Shortcut bar | Configurable shortcut buttons docked at bottom |
 
-### Linux 本地安装
+### File & Log Tools
+
+| Feature | Description |
+|---------|-------------|
+| SFTP panel | Remote file browser and transfer over SSH |
+| Log tracer | Terminal log analysis, Docker code search, call graph visualization |
+| Session logging | Automatic logging with group-based folder organization |
+| Editor panel | Built-in text editor pane for viewing and editing files |
+
+### Theming & UI
+
+| Feature | Description |
+|---------|-------------|
+| 5 custom themes | Bspterm Light, Bspterm Dark, Green on Black, Yellow on Black, Green on Gray |
+| Dockable panels | Flexible panel layout — drag, resize, split |
+| Cross-platform | Linux, Windows, macOS |
+| Multi-tab | Grouped terminal tabs with drag-to-reassign |
+
+## Installation
+
+Download from [Releases](https://github.com/tu10ng/wirsterm/releases):
+
+| File | Description |
+|------|-------------|
+| `bspterm-linux-x86_64.tar.gz` | Linux binary |
+| `bspterm-windows-x86_64.zip` | Windows binary |
+| `bspterm-config.zip` | Default config files and example scripts |
+
+Config directory: `~/.config/bspterm/` (respects `$HOME` on Windows).
+
+**Install from source** (requires Rust):
+
 ```sh
 ./script/install-linux
 ```
 
-### 从源码构建
-```sh
-cargo run
-```
+## Development
 
-## 开发
+See [CLAUDE.md](./CLAUDE.md) for architecture overview, build commands, and coding guidelines.
 
-参见 [CLAUDE.md](./CLAUDE.md) 获取开发指南。
+## License & Acknowledgments
 
-## 致谢
+Bspterm is a fork of [Zed](https://github.com/zed-industries/zed), a high-performance code editor. Zed's editor features are retained as auxiliary tools.
 
-Bspterm fork 自 [Zed](https://github.com/zed-industries/zed)，一个高性能代码编辑器。
-Zed 的编辑器功能在 Bspterm 中作为辅助工具保留。
-
-## 许可证
-
-GPL-3.0-or-later
+Licensed under GPL-3.0-or-later.
